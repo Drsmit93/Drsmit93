@@ -2,17 +2,18 @@
 
 **Computer science graduate · Enterprise IT support · Hardware troubleshooting · Linux and infrastructure operations**
 
-I use my home lab to build and troubleshoot real systems, automate repeatable workflows and document the evidence. My background includes enterprise hardware testing, OS provisioning and support for critical IT environments; the projects below are personal infrastructure and independent technical work.
+I’ve been building and working on computers for about 20 years. I use my home lab to build and troubleshoot real systems, automate repeatable workflows and document the evidence. My background includes enterprise hardware testing, OS provisioning and support for critical IT environments; the projects below are personal infrastructure and independent technical work.
 
 ## Selected technical work
 
 | Case study | Evidence and data center-relevant skills |
 |:--|:--|
-| [NVMe drive-processing station](projects/04-drive-processing.md) | Thousands of NVMe drives processed for my business in batches of four; Ubuntu/Bash, device discovery, target selection and per-device reporting. [Read-only script](scripts/wipe-station-preview.sh) |
+| [NVMe drive-processing station](projects/04-drive-processing.md) | Thousands of NVMe drives processed for my business in batches of four; Ubuntu/Bash, device discovery, target selection, NVMe/SMART health checks and per-device reporting. [Read-only script](scripts/wipe-station-preview.sh) |
 | [GPU compute & local AI inference](projects/02-local-ai.md) | Ryzen AI Max+ 395 (128 GB), NVIDIA CMP 170HX (64 GB configuration), Minisforum DEG1, local model serving, GPU/driver fault isolation, cooling and archived inference test logs. |
 | [NUCbox cooling & CAD engineering](projects/06-hardware-diagnostics-and-cooling.md) | Physical cooling prototype, CAD render from saved STEP geometry, mechanical fit, ventilation and Linux hardware diagnostics. |
 | [Virtualization & NAS](projects/01-virtualization-storage.md) | Proxmox VE on Intel N150, OpenMediaVault, NVMe storage, SMB and Docker services; separate system and data storage. |
 | [Network services](projects/03-network-services.md) | Raspberry Pi, Pi-hole DNS filtering, Tailscale and WSL2/OpenSSH connectivity troubleshooting with actual diagnostic screenshots. |
+| [Azure infrastructure fundamentals](projects/07-azure-infrastructure-practice.md) | Personal Azure subscription practice: virtual machines, SSH, users/groups and RBAC; AZ-900 certified. |
 
 ## Home lab architecture
 
