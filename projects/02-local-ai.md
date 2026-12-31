@@ -60,6 +60,10 @@ runtime issues also occurred.</li>
 and reviewer roles. This was an experiment; fully reliable end-to-end
 delegation was not established.</li>
 </ul>
+<h2>External GPU hardware &amp; cooling</h2>
+<p>The CMP 170HX has a passive heatsink. In the external GPU lab I explored forced airflow using an axial fan, duct and separate fan controller. The physical cooling assembly was part of the inference hardware project, not the NUCbox cooling mount.</p>
+<table><thead><tr><th>Passive accelerator heatsink</th><th>External fan and controller</th></tr></thead><tbody><tr><td><img src="../assets/gpu-passive-heatsink.jpg" width="270" alt="CMP 170HX passive heatsink"></td><td><img src="../assets/gpu-cooling-fan-controller.jpg" width="360" alt="External GPU cooling fan and controller"></td></tr></tbody></table>
+<p><strong>Diagnostic checks:</strong> GPU visibility and NVML status with <code>nvidia-smi</code>, kernel driver and userspace library compatibility, PCIe link characteristics, and temperature, clock speed, utilization and power under a consistent workload. The photographs document the hardware; no thermal performance improvement is claimed without comparable measurements.</p>
 <h2>Troubleshooting
 case: GPU runtime instability</h2>
 <p><strong>Observed:</strong> Model-serving slowdown and NVML
