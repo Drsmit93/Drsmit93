@@ -1,54 +1,57 @@
-![Home Lab Engineering Portfolio](assets/banner.svg)
-
 # Darrell Smith | Infrastructure & Home Lab
 
-Computer science graduate with enterprise IT support and hardware troubleshooting experience. I build, operate and troubleshoot personal infrastructure across Linux, virtualization, storage, networking and GPU compute.
+**Computer science graduate · Enterprise IT support · Hardware troubleshooting · Linux and infrastructure operations**
 
-## Infrastructure projects
+I use my home lab to build and troubleshoot real systems, automate repeatable workflows and document the evidence. My background includes enterprise hardware testing, OS provisioning and support for critical IT environments; the projects below are personal infrastructure and independent technical work.
+
+## Selected technical work
+
+| Case study | Evidence and data center-relevant skills |
+|:--|:--|
+| [NVMe drive-processing station](projects/04-drive-processing.md) | Thousands of NVMe drives processed for my business in batches of four; Ubuntu/Bash, device discovery, target selection and per-device reporting. [Read-only script](scripts/wipe-station-preview.sh) |
+| [GPU compute & local AI inference](projects/02-local-ai.md) | Ryzen AI Max+ 395 (128 GB), NVIDIA CMP 170HX (64 GB configuration), Minisforum DEG1, local model serving, GPU/driver fault isolation and cooling. |
+| [NUCbox cooling & CAD engineering](projects/06-hardware-diagnostics-and-cooling.md) | Physical cooling prototype, CAD render from saved STEP geometry, mechanical fit, ventilation and Linux hardware diagnostics. |
+| [Virtualization & NAS](projects/01-virtualization-storage.md) | Proxmox VE on Intel N150, OpenMediaVault, NVMe storage, SMB and Docker services; separate system and data storage. |
+| [Network services](projects/03-network-services.md) | Raspberry Pi, Pi-hole DNS filtering and Tailscale private remote access. |
+
+## Home lab architecture
 
 ![Sanitized home lab architecture](assets/lab-topology.svg)
 
-| Project | Infrastructure and operational skills |
-|:--|:--|
-| [Virtualization & NAS](projects/01-virtualization-storage.md) | Proxmox VE on NUCbox N150, OpenMediaVault, NVMe storage, SMB and Docker services |
-| [NVMe drive-processing station](projects/04-drive-processing.md) | Ubuntu, Bash automation, target identification, error reporting and four-drive batches |
-| [Local AI inference](projects/02-local-ai.md) | Ryzen AI Max+ 395 (128 GB), CMP 170HX (64 GB configuration), Minisforum DEG1, GPU drivers and local inference |
-| [Network services](projects/03-network-services.md) | Raspberry Pi, Pi-hole DNS filtering and Tailscale private connectivity |
-| [NUCbox cooling & CAD engineering](projects/06-hardware-diagnostics-and-cooling.md) | CAD-based cooling prototype, reusable FAN-8010 interface and Linux hardware diagnostics |
-| [Get Off-Grid Kit](projects/05-off-grid-kit.md) | Independent offline-first software product · [Visit website](https://www.getoffgridkit.com) |
+[Hardware & service inventory](inventory/services.md) · [Troubleshooting and operational practices](docs/operations-notes.md)
 
-## Hardware & systems operations
+## Storage hardware & automation
 
 ![NVMe drive-processing workflow](assets/drive-workflow.svg)
 
-I used a dedicated Ubuntu NUCbox to develop and run a repeatable drive-processing workflow in batches of four, processing thousands of drives in my own business. The documented workflow covers storage detection, target selection and per-device reporting.
+I developed and used an Ubuntu/Bash workflow on a dedicated NUCbox to process thousands of drives in a four-drive batch workflow. The documentation explains storage detection, selecting the correct devices, reporting individual outcomes and protecting the system drive. The public code sample is read-only; it demonstrates target selection without erasing data.
 
-[Read the case study](projects/04-drive-processing.md) · [View read-only Bash example](scripts/wipe-station-preview.sh)
-
-## NUCbox cooling & CAD engineering
-
-<p align="center"><img src="assets/nucbox-cooling-front.jpg" width="560" alt="NUCbox cooling mount prototype"></p>
-
-I designed and prototyped a compact NUCbox cooling mount and developed a reusable CAD fan interface. The case study includes physical prototype photographs, renders from actual STEP geometry, mechanical design considerations and a Linux hardware diagnostic checklist.
-
-[View NUCbox cooling case study →](projects/06-hardware-diagnostics-and-cooling.md)
+[Read the storage case study](projects/04-drive-processing.md) · [View Bash source](scripts/wipe-station-preview.sh)
 
 ## GPU compute & troubleshooting
 
 ![Historical Ryzen AI and external GPU architecture](assets/inference.svg)
 
-My historical AI lab included Open WebUI, Lemonade Server and llama.cpp. Qwen 3.8 Flash-Next was my primary model; I linked OpenCode to local endpoints, tested other models and serving engines, and investigated GPU driver compatibility, device selection, cooling and performance. The AI lab case study includes photographs of the external GPU and forced-air cooling assembly.
+My historical AI lab included Open WebUI, Lemonade Server and llama.cpp with Qwen 3.8 Flash-Next as the primary model and OpenCode linked to local endpoints. I investigated NVML initialization failure caused by a kernel-driver/userspace library mismatch, along with device selection and the cooling requirements of a passively cooled accelerator.
 
-[Read the AI lab case study →](projects/02-local-ai.md)
+[Read the AI lab case study with hardware photos →](projects/02-local-ai.md)
 
-## Engineering notebook
+## Mechanical design & cooling
+
+<p align="center"><img src="assets/nucbox-cooling-front.jpg" width="560" alt="NUCbox cooling mount prototype"></p>
+
+I designed and prototyped a compact NUCbox cooling mount and worked on a standardized CAD fan interface. The project includes prototype photographs, renders of actual STEP geometry, mechanical fit considerations and a Linux diagnostic checklist.
+
+[View NUCbox cooling case study →](projects/06-hardware-diagnostics-and-cooling.md)
+
+## Operational documentation
 
 - [Hardware and service inventory](inventory/services.md)
-- [Operational troubleshooting notes](docs/operations-notes.md)
+- [Incident triage and troubleshooting notes](docs/operations-notes.md)
 - [Next lab experiments](docs/roadmap.md)
 
 ## Independent software
 
-[**Get Off-Grid Kit**](https://www.getoffgridkit.com) is my public-facing project centered on offline access to practical knowledge and portable information.
+[**Get Off-Grid Kit**](https://www.getoffgridkit.com) is my public-facing offline-first software product centered on practical knowledge and portable information. [Project overview](projects/05-off-grid-kit.md)
 
-*Personal infrastructure and independent projects. Historical builds are labeled; current inventory is a service-level overview rather than a live configuration export. Diagrams omit private network details and credentials.*
+*Historical configurations are labeled. The inventory summarizes documented services rather than exposing live configuration, credentials, addresses or hardware serial numbers.*
