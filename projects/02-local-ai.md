@@ -60,7 +60,11 @@ runtime issues also occurred.</li>
 and reviewer roles. This was an experiment; fully reliable end-to-end
 delegation was not established.</li>
 </ul>
+<h2>Archived inference testing evidence</h2>
+<p>In addition to the primary Ryzen and CMP configurations, I evaluated alternative local inference runtimes. Archived October 2026 screenshots show a FastFlowLM Qwen 3.5 2B NPU request reaching generation and returning text in server logs, and a separate Bubo custom provider configuration selecting Qwen 3.8 Flash-Next in a local chat client. These document real model-serving experiments; they do not establish that every client integration or configuration was reliable.</p>
+<p align="center"><img src="../assets/historical-local-ai-evidence.png" width="660" alt="Archived NPU generation log and Qwen Flash-Next provider configuration, sanitized"></p>
 <h2>External GPU hardware &amp; cooling</h2>
+<p align="center"><img src="../assets/external-gpu-dock-installed.jpg" width="420" alt="Historical CMP 170HX installed on the Minisforum DEG1 dock with external power supply"></p>
 <p>The CMP 170HX has a passive heatsink. In the external GPU lab I explored forced airflow using an axial fan, duct and separate fan controller. The physical cooling assembly was part of the inference hardware project, not the NUCbox cooling mount.</p>
 <table><thead><tr><th>Passive accelerator heatsink</th><th>External fan and controller</th></tr></thead><tbody><tr><td><img src="../assets/gpu-passive-heatsink.jpg" width="270" alt="CMP 170HX passive heatsink"></td><td><img src="../assets/gpu-cooling-fan-controller.jpg" width="360" alt="External GPU cooling fan and controller"></td></tr></tbody></table>
 <p><strong>Diagnostic checks:</strong> GPU visibility and NVML status with <code>nvidia-smi</code>, kernel driver and userspace library compatibility, PCIe link characteristics, and temperature, clock speed, utilization and power under a consistent workload. The photographs document the hardware; no thermal performance improvement is claimed without comparable measurements.</p>
