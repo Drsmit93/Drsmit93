@@ -1,0 +1,9 @@
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.bak
+private/
+raw-exports/
+secrets/
