@@ -18,6 +18,7 @@ My lab is organized around small-form-factor infrastructure, self-hosted applica
 
 | Service | Function |
 |:--|:--|
+| Homarr | Central home lab service dashboard |
 | Immich | Photo and video management |
 | Plex | Media streaming |
 | Calibre | E-book management |
@@ -29,7 +30,9 @@ My lab is organized around small-form-factor infrastructure, self-hosted applica
 |:--|:--|:--|
 | Local AI workstation | Ryzen AI Max+ 395 · 128 GB unified memory | Model serving with Open WebUI, Lemonade Server and OpenCode |
 | External GPU lab | NVIDIA CMP 170HX (64 GB configuration) · Minisforum DEG1 | GPU inference using llama.cpp; driver and cooling troubleshooting |
-| Drive-processing station | NUCbox · Ubuntu · NVMe drives | Batch processing and Bash automation |
+| Drive-processing station | NUCbox · Ubuntu · NVMe drives | Batch processing, SMART/NVMe health checks and Bash automation |
+| Remote Linux worker experiment | Windows · WSL2 Ubuntu · OpenSSH · Tailscale | Layered connectivity and service troubleshooting |
+| Cloud practice environment | Personal Azure subscription | VMs, SSH, users/groups and RBAC fundamentals |
 
 See [virtualization and storage](../projects/01-virtualization-storage.md), [local inference](../projects/02-local-ai.md), [network services](../projects/03-network-services.md), and [drive processing](../projects/04-drive-processing.md) for case studies.
 
