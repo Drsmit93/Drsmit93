@@ -9,10 +9,10 @@ I use my home lab to build and troubleshoot real systems, automate repeatable wo
 | Case study | Evidence and data center-relevant skills |
 |:--|:--|
 | [NVMe drive-processing station](projects/04-drive-processing.md) | Thousands of NVMe drives processed for my business in batches of four; Ubuntu/Bash, device discovery, target selection and per-device reporting. [Read-only script](scripts/wipe-station-preview.sh) |
-| [GPU compute & local AI inference](projects/02-local-ai.md) | Ryzen AI Max+ 395 (128 GB), NVIDIA CMP 170HX (64 GB configuration), Minisforum DEG1, local model serving, GPU/driver fault isolation and cooling. |
+| [GPU compute & local AI inference](projects/02-local-ai.md) | Ryzen AI Max+ 395 (128 GB), NVIDIA CMP 170HX (64 GB configuration), Minisforum DEG1, local model serving, GPU/driver fault isolation, cooling and archived inference test logs. |
 | [NUCbox cooling & CAD engineering](projects/06-hardware-diagnostics-and-cooling.md) | Physical cooling prototype, CAD render from saved STEP geometry, mechanical fit, ventilation and Linux hardware diagnostics. |
 | [Virtualization & NAS](projects/01-virtualization-storage.md) | Proxmox VE on Intel N150, OpenMediaVault, NVMe storage, SMB and Docker services; separate system and data storage. |
-| [Network services](projects/03-network-services.md) | Raspberry Pi, Pi-hole DNS filtering and Tailscale private remote access. |
+| [Network services](projects/03-network-services.md) | Raspberry Pi, Pi-hole DNS filtering, Tailscale and WSL2/OpenSSH connectivity troubleshooting with actual diagnostic screenshots. |
 
 ## Home lab architecture
 
@@ -34,7 +34,7 @@ I developed and used an Ubuntu/Bash workflow on a dedicated NUCbox to process th
 
 My historical AI lab included Open WebUI, Lemonade Server and llama.cpp with Qwen 3.8 Flash-Next as the primary model and OpenCode linked to local endpoints. I investigated NVML initialization failure caused by a kernel-driver/userspace library mismatch, along with device selection and the cooling requirements of a passively cooled accelerator.
 
-[Read the AI lab case study with hardware photos →](projects/02-local-ai.md)
+[Read the AI lab case study with hardware photos and actual inference test logs →](projects/02-local-ai.md)
 
 ## Mechanical design & cooling
 
