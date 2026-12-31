@@ -1,58 +1,56 @@
-# Darrell Smith | Infrastructure & Home Lab
+# Darrell Smith
 
-**Computer science graduate · Enterprise IT support · Hardware troubleshooting · Linux and infrastructure operations**
+**Infrastructure support · Hardware diagnostics · Linux · Virtualization**
 
-I’ve been building and working on computers for about 20 years. I use my home lab to build and troubleshoot real systems, automate repeatable workflows and document the evidence. My background includes enterprise hardware testing, OS provisioning and support for critical IT environments; the projects below are personal infrastructure and independent technical work.
+I've been building computers for about 20 years. Professionally, I've worked in enterprise IT support and hardware testing, including healthcare and warehouse automation environments. Outside of work, I build and maintain a home lab because I enjoy understanding how systems fit together and figuring out why they fail.
 
-## Selected technical work
+## Featured projects
 
-| Case study | Evidence and data center-relevant skills |
-|:--|:--|
-| [NVMe drive-processing station](projects/04-drive-processing.md) | Thousands of NVMe drives processed for my business in batches of four; Ubuntu/Bash, device discovery, target selection, NVMe/SMART health checks and per-device reporting. [Read-only script](scripts/wipe-station-preview.sh) |
-| [GPU compute & local AI inference](projects/02-local-ai.md) | Ryzen AI Max+ 395 (128 GB), NVIDIA CMP 170HX (64 GB configuration), Minisforum DEG1, local model serving, GPU/driver fault isolation, cooling and archived inference test logs. |
-| [NUCbox cooling & CAD engineering](projects/06-hardware-diagnostics-and-cooling.md) | Physical cooling prototype, CAD render from saved STEP geometry, mechanical fit, ventilation and Linux hardware diagnostics. |
-| [Virtualization & NAS](projects/01-virtualization-storage.md) | Proxmox VE on Intel N150, OpenMediaVault, NVMe storage, SMB and Docker services; separate system and data storage. |
-| [Network services](projects/03-network-services.md) | Raspberry Pi, Pi-hole DNS filtering, Tailscale and WSL2/OpenSSH connectivity troubleshooting with actual diagnostic screenshots. |
-| [Azure infrastructure fundamentals](projects/07-azure-infrastructure-practice.md) | Personal Azure subscription practice: virtual machines, SSH, users/groups and RBAC; AZ-900 certified. |
+- **[NVMe drive-processing station](projects/04-drive-processing.md)** — I built and used a Bash workflow on an Ubuntu NUCbox to process thousands of drives in batches of four. It records drive health and individual outcomes. [Read-only code sample](scripts/wipe-station-preview.sh)
+- **[GPU compute and local AI lab](projects/02-local-ai.md)** — A Ryzen AI Max+ 395 workstation with 128 GB of memory and a CMP 170HX configured with 64 GB of GPU memory. Includes actual inference logs, hardware photos, and a documented NVIDIA driver mismatch.
+- **[Virtualization and network storage](projects/01-virtualization-storage.md)** — Proxmox on a compact Intel N150 system, OpenMediaVault, NVMe storage, SMB and Docker-hosted services.
+- **[Network services and troubleshooting](projects/03-network-services.md)** — Pi-hole, Raspberry Pi, Tailscale and a real SSH connectivity investigation across Windows and WSL2.
+- **[NUCbox cooling and CAD](projects/06-hardware-diagnostics-and-cooling.md)** — A physical cooling mount, original CAD geometry and a Linux hardware diagnostics checklist.
+- **[Azure infrastructure practice](projects/07-azure-infrastructure-practice.md)** — Virtual machines, SSH, users and groups, Azure RBAC. Microsoft Certified: Azure Fundamentals (AZ-900).
 
 ## Home lab architecture
 
-![Sanitized home lab architecture](assets/lab-topology.svg)
+![Logical architecture of Proxmox, network storage, and self-hosted services](assets/lab-topology.svg)
 
-[Hardware & service inventory](inventory/services.md) · [Troubleshooting and operational practices](docs/operations-notes.md)
+[Hardware and service inventory](inventory/services.md) · [Incident and troubleshooting notes](docs/operations-notes.md)
 
-## Storage hardware & automation
+## From the lab
 
-![NVMe drive-processing workflow](assets/drive-workflow.svg)
+### Storage operations
 
-I developed and used an Ubuntu/Bash workflow on a dedicated NUCbox to process thousands of drives in a four-drive batch workflow. The documentation explains storage detection, selecting the correct devices, reporting individual outcomes and protecting the system drive. The public code sample is read-only; it demonstrates target selection without erasing data.
+![Flowchart of target selection and per-device reporting](assets/drive-workflow.svg)
 
-[Read the storage case study](projects/04-drive-processing.md) · [View Bash source](scripts/wipe-station-preview.sh)
+One of the most useful lessons from processing drives at scale was that a completed batch does not mean every drive succeeded. I checked individual outcomes and collected NVMe/SMART health data before and after processing. The linked code is a safe, read-only example of the decision-making logic.
 
-## GPU compute & troubleshooting
+[Storage workflow and health checks →](projects/04-drive-processing.md)
 
-![Historical Ryzen AI and external GPU architecture](assets/inference.svg)
+### GPU infrastructure
 
-My historical AI lab included Open WebUI, Lemonade Server and llama.cpp with Qwen 3.8 Flash-Next as the primary model and OpenCode linked to local endpoints. I investigated NVML initialization failure caused by a kernel-driver/userspace library mismatch, along with device selection and the cooling requirements of a passively cooled accelerator.
+<p align="center"><img src="assets/external-gpu-dock-installed.jpg" width="380" alt="CMP 170HX on the Minisforum DEG1 dock with external power supply"></p>
 
-[Read the AI lab case study with hardware photos and actual inference test logs →](projects/02-local-ai.md)
+I experimented with local inference using Open WebUI, Lemonade Server, llama.cpp and Qwen 3.8 Flash-Next. When NVML failed to initialize, I isolated a mismatch between the loaded NVIDIA driver and its userspace library instead of assuming the GPU itself had failed.
 
-## Mechanical design & cooling
+[Hardware, inference logs and troubleshooting →](projects/02-local-ai.md)
 
-<p align="center"><img src="assets/nucbox-cooling-front.jpg" width="560" alt="NUCbox cooling mount prototype"></p>
+### Mechanical design
 
-I designed and prototyped a compact NUCbox cooling mount and worked on a standardized CAD fan interface. The project includes prototype photographs, renders of actual STEP geometry, mechanical fit considerations and a Linux diagnostic checklist.
+<p align="center"><img src="assets/nucbox-cooling-front.jpg" width="520" alt="NUCbox with low-profile cooling base"></p>
 
-[View NUCbox cooling case study →](projects/06-hardware-diagnostics-and-cooling.md)
+The NUCbox cooling project began with a practical problem: fitting an external fan underneath a small enclosure without sacrificing access or ventilation. The write-up includes the prototype, the reusable FAN-8010 CAD interface, and the checks I would use to validate the design.
 
-## Operational documentation
-
-- [Hardware and service inventory](inventory/services.md)
-- [Incident triage and troubleshooting notes](docs/operations-notes.md)
-- [Next lab experiments](docs/roadmap.md)
+[Prototype photos and CAD render →](projects/06-hardware-diagnostics-and-cooling.md)
 
 ## Independent software
 
-[**Get Off-Grid Kit**](https://www.getoffgridkit.com) is my public-facing offline-first software product centered on practical knowledge and portable information. [Project overview](projects/05-off-grid-kit.md)
+I also built [Get Off-Grid Kit](https://www.getoffgridkit.com), an offline-first project focused on portable knowledge and practical information. [Project overview](projects/05-off-grid-kit.md)
 
-*Historical configurations are labeled. The inventory summarizes documented services rather than exposing live configuration, credentials, addresses or hardware serial numbers.*
+---
+
+[Lab roadmap](docs/roadmap.md)
+
+*The projects on this profile are personal and independent work. Historical builds are identified in their respective case studies. Private network information and device identifiers are omitted.*
