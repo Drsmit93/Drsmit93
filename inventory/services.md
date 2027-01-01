@@ -16,12 +16,18 @@ My lab is organized around small-form-factor infrastructure, self-hosted applica
 
 ## Self-hosted services
 
+Homarr board inspected January 1, 2027; its seven configured entries are reflected below. The dashboard does not establish the runtime or health of every container.
+
 | Service | Function |
 |:--|:--|
 | Homarr | Central home lab service dashboard |
 | Immich | Photo and video management |
 | Plex | Media streaming |
 | Calibre | E-book management |
+| Kavita | Self-hosted reading library |
+| File Browser | Web-based file access |
+| qBittorrent | BitTorrent client |
+| OpenMediaVault | NAS administration |
 | SMB | File sharing |
 
 ## Previous hardware and compute projects
@@ -33,6 +39,7 @@ My lab is organized around small-form-factor infrastructure, self-hosted applica
 | Drive-processing station | NUCbox · Ubuntu · NVMe drives | Batch processing, SMART/NVMe health checks and Bash automation |
 | Remote Linux worker experiment | Windows · WSL2 Ubuntu · OpenSSH · Tailscale | Layered connectivity and service troubleshooting |
 | Cloud practice environment | Personal Azure subscription | VMs, SSH, users/groups and RBAC fundamentals |
+| Cooling engineering | GMKtec NucBox G9 · r014 one-piece fan housing | CAD iteration, fit checks and installed prototype |
 
 See [virtualization and storage](../projects/01-virtualization-storage.md), [local inference](../projects/02-local-ai.md), [network services](../projects/03-network-services.md), and [drive processing](../projects/04-drive-processing.md) for case studies.
 
