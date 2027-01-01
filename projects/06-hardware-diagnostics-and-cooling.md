@@ -21,6 +21,24 @@ A small-form-factor lab server has limited space for airflow and fans. I explore
 |:--:|:--:|
 | <img src="../assets/nucbox-cooling-grille.jpg" width="360" alt="Underside view of vented grille"> | <img src="../assets/nucbox-cooling-fan.jpg" width="360" alt="Axial fan mounted inside the prototype"> |
 
+## Working design: GMKtec NucBox G9 r014
+
+I iterated the cooling housing through several revisions, testing the retention tabs, stock screw access and the fan mounting hardware. Earlier versions left the grille rough after removing PETG supports. The r014 design moved the integral grille to the desk-facing side so it could print directly on the bed, making the fan accessible from the case-facing side. I increased the housing height by 1.2 mm to accommodate the fan screw heads without changing the mating perimeter.
+
+![Actual CAD render of G9 r014 in print orientation and from the exterior](../assets/G9-r014-preview-final.png)
+
+*Original CAD preview, September 16, 2026. On September 17 I installed the r014 housing on my original G9 and confirmed that it worked. The render predates that installation.*
+
+| Specification | r014 design |
+|:--|:--|
+| Housing envelope | 104 × 96 × 17.2 mm |
+| Fan | GDSTIME 80 × 80 × 10 mm, 5 V USB |
+| Attachment | Three retention tabs and two original case screws |
+| Fan fastening | Four M3 × 12 mm screws; 71.5 mm mounting pitch |
+| Print project | One-piece housing, PETG project for Bambu A1 mini; supports, raft and brim disabled |
+
+The saved CAD validation records a single watertight solid, clearance for the fan insertion path and screw heads, and preserved stock-screw access. The STL and 3MF exports match the archived SHA-256 checksums. These checks establish geometry and file integrity; I did not record a controlled temperature comparison or durability test. I keep the editable generator and fabrication files private.
+
 ## CAD design workflow: reusable fan interface
 
 Beyond the physical prototype, I worked on a reusable FAN-8010 mechanical interface for compact PC cooling accessories. Instead of rebuilding the mounting geometry for every mini-PC, the design standardizes the fan interface. The device-specific shell, retention features and cable path can then be developed around that common module.
@@ -42,7 +60,7 @@ The archived module uses one consistent origin, a reference fan envelope for cle
 
 ## Validation and troubleshooting approach
 
-A useful thermal comparison should hold workload, ambient temperature and measurement duration constant, record baseline values with the original setup, repeat with the cooling mount fitted, then compare temperatures, fan behavior and any performance change. Mechanical validation includes alignment, clearance, secure mounting and cable routing. The photos establish that a physical prototype exists; no measured thermal improvement is asserted without a controlled comparison.
+A useful thermal comparison should hold workload, ambient temperature and measurement duration constant, record baseline values with the original setup, repeat with the cooling mount fitted, then compare temperatures, fan behavior and any performance change. Mechanical validation includes alignment, clearance, secure mounting and cable routing. The installation and physical photos establish a working prototype; no measured thermal improvement is asserted without a controlled comparison.
 
 ## Linux hardware diagnostic reference
 
