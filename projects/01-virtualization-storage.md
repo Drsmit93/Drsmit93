@@ -45,7 +45,7 @@ reported at the original build)</td>
 </tr>
 <tr>
 <td>Documented services</td>
-<td>Immich, Plex, Calibre library</td>
+<td>Immich, Plex, Kavita, Calibre, File Browser, qBittorrent, Homarr</td>
 </tr>
 </tbody>
 </table>
@@ -56,6 +56,9 @@ such as VM versus LXC placement, container versions, drive-level
 redundancy, bridge names, or specific mount paths. The 8 TB figure
 describes the reported build, not a verified current usable-capacity
 figure; pooling is not the same as redundancy.</p>
+<h2>Service dashboard and verification</h2>
+<p>I use Homarr as a single launch point and lightweight availability dashboard. A live check on January 1, 2027 confirmed seven configured entries: OpenMediaVault, File Browser, Immich, Plex, Kavita, Calibre and qBittorrent. The dashboard displays availability indicators for the configured entries. A successful HTTP check is not a substitute for verifying the underlying container, storage and application health.</p>
+<p>The dashboard makes it easy to spot a service that needs investigation. I would verify the individual endpoint, container state and logs before restarting anything. Network addresses and login information are omitted.</p>
 <h2>Implementation</h2>
 <ol type="1">
 <li>Installed and learned Proxmox on the mini PC, keeping boot storage
@@ -88,6 +91,18 @@ virtualized storage stack and services depend on each other.</li>
 <tr>
 <td>Calibre</td>
 <td>E-book management/library</td>
+</tr>
+<tr>
+<td>Kavita</td>
+<td>Self-hosted reading library</td>
+</tr>
+<tr>
+<td>File Browser</td>
+<td>Browser-based file access</td>
+</tr>
+<tr>
+<td>Homarr</td>
+<td>Service discovery and availability dashboard</td>
 </tr>
 <tr>
 <td>SMB</td>
