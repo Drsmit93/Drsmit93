@@ -8,7 +8,7 @@ I've been building computers for about 20 years. Professionally, I've worked in 
 
 - **[NVMe drive-processing station](projects/04-drive-processing.md)** — I built and used a Bash workflow on an Ubuntu NUCbox to process thousands of drives in batches of four. It records drive health and individual outcomes. [Read-only code sample](scripts/wipe-station-preview.sh)
 - **[GPU compute and local AI lab](projects/02-local-ai.md)** — A Ryzen AI Max+ 395 workstation with 128 GB of memory and a CMP 170HX configured with 64 GB of GPU memory. Includes actual inference logs, hardware photos, and a documented NVIDIA driver mismatch.
-- **[Virtualization and network storage](projects/01-virtualization-storage.md)** — Proxmox on a compact Intel N150 system, OpenMediaVault, NVMe storage, SMB and Docker-hosted services.
+- **[Virtualization and network storage](projects/01-virtualization-storage.md)** — Proxmox on an Intel N150: KVM, unprivileged Debian LXC, NVMe disk mapping, OpenMediaVault and Docker Compose. Live inventory and operational checks included.
 - **[Network services and troubleshooting](projects/03-network-services.md)** — Pi-hole, Raspberry Pi, Tailscale and a real SSH connectivity investigation across Windows and WSL2.
 - **[NUCbox cooling and CAD](projects/06-hardware-diagnostics-and-cooling.md)** — A physical cooling mount, original CAD geometry and a Linux hardware diagnostics checklist.
 - **[Azure infrastructure practice](projects/07-azure-infrastructure-practice.md)** — Virtual machines, SSH, users and groups, Azure RBAC. Microsoft Certified: Azure Fundamentals (AZ-900).
