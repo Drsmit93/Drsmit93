@@ -38,7 +38,7 @@ These are point-in-time observations, not a measured availability guarantee or p
 
 - Installed Proxmox and configured local LVM-backed storage for the hypervisor and guests.
 - Used physical NVMe disk mapping for the OpenMediaVault VM, rather than treating every disk as a single virtual image.
-- Set up SMB for file access and used Docker for self-hosted applications.
+- Set up SMB for file access and used Docker Compose through OpenMediaVault to deploy and manage self-hosted applications.
 - Kept a separate Debian LXC for an independent background service, using an unprivileged container and its own resource allocation.
 - Configured Homarr as a single entry point for service discovery and availability checks.
 
@@ -56,12 +56,24 @@ Homarr was inspected January 1, 2027; seven configured entries were visible. A d
 | Homarr | Service dashboard |
 | SMB | Network file sharing |
 
+## Docker Compose and NAS verification
+
+A second read-only check on January 2 confirmed six running containers across three Compose projects in OpenMediaVault. The Immich stack shows how a multi-container application depends on more than a single frontend process.
+
+| Compose project | Containers observed running |
+|:--|:--|
+| Homarr | Dashboard |
+| Immich | Application server, machine-learning worker, PostgreSQL 14 database, Redis 6.2 |
+| Plex | Media server |
+
+The Immich server, machine-learning worker and database also reported healthy status at inspection. The other services in the preceding table are documented configurations, not claims that they were all running in Compose. The mergerfs storage plugin and a Compose project deployed on a mergerfs-backed path were visible; pool membership, filesystem-level usable capacity and redundancy have not been independently established.
+
 ## How I approach troubleshooting
 
 When a service is unavailable, I start at the guest and host level: verify guest status, resource pressure, storage capacity and disk health; then check network reachability, the service runtime and logs before restarting anything. This helps distinguish a service issue from a storage, network or hypervisor problem.
 
 The key lessons from this system have been understanding which layer owns a disk, keeping guest and host storage distinct, isolating workloads, and not confusing logical storage pooling with a backup or redundancy strategy.
 
-Container-by-container deployment details, NAS filesystem/pool configuration, backup scheduling and recovery testing remain separate verification items. Credentials, network addresses, hostnames, device serials and service endpoints are intentionally omitted.
+NAS filesystem capacity and pool membership, backup scheduling and recovery testing remain separate verification items. Credentials, network addresses, hostnames, device serials and service endpoints are intentionally omitted.
 
 [Service inventory](../inventory/services.md) · [Operations notes](../docs/operations-notes.md) · [NUCbox cooling project](06-hardware-diagnostics-and-cooling.md)
