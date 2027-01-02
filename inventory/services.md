@@ -2,13 +2,16 @@
 
 # Hardware & service inventory
 
-My lab is organized around small-form-factor infrastructure, self-hosted applications and network services. The following is a summary of the systems and services I have used, rather than an export of live configuration data.
+My lab is organized around small-form-factor infrastructure, self-hosted applications and network services. The inventory combines historical projects with current, read-only Proxmox observations from January 2, 2027.
 
 ## Infrastructure & networking
 
 | System | Platform / hardware | Function |
 |:--|:--|:--|
-| Virtualization host | NUCbox N150 · Proxmox VE | Virtual machines, containers and lab administration |
+| Virtualization host | NUCbox G9 · Intel N150 · Proxmox VE 9.2.3 | KVM, LXC and lab administration |
+| Host storage | 3 × 1 TB-class NVMe SSDs | Proxmox boot, LVM-thin and guest data disks |
+| NAS virtual machine | KVM/QEMU · 4 vCPU · 4 GiB RAM | OpenMediaVault and mapped data storage |
+| Linux container | Unprivileged Debian LXC · 2 vCPU · 2 GiB RAM | Separate background service |
 | Network-attached storage | OpenMediaVault · NVMe storage · SMB | Shared storage and file access |
 | Application environment | Docker | Self-hosted applications |
 | Network services | Raspberry Pi · Pi-hole | DNS filtering |
@@ -43,4 +46,4 @@ Homarr board inspected January 1, 2027; its seven configured entries are reflect
 
 See [virtualization and storage](../projects/01-virtualization-storage.md), [local inference](../projects/02-local-ai.md), [network services](../projects/03-network-services.md), and [drive processing](../projects/04-drive-processing.md) for case studies.
 
-*Logical inventory of documented systems and services; precise guest placement, versions and private network details are omitted.*
+*The physical host and guest allocations were verified in Proxmox; service-level runtime and NAS usable capacity are not implied. Private network and device identifiers are omitted.*
